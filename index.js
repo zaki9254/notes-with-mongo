@@ -9,16 +9,16 @@
 // })
 
 const express = require("express");
-const { mongo, default: mongoose } = require("mongoose");
+const mongoose = require("mongoose");
+
+require("dotenv").config();
 
 const app = express();
 
 app.use(express.json());
 
 mongoose
-  .connect(
-    "mongodb+srv://sharfzaki_db_user:B1dUCi6vq4SmtUjF@cluster0.hvodz05.mongodb.net/notes_db",
-  )
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
   .catch((err) => console.log(err));
 
